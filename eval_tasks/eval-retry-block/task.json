@@ -1,0 +1,9 @@
+{
+  "id": "eval-retry-block",
+  "agent": "min",
+  "objective": "Perbaiki work/score.py agar fungsi grade(x) mengembalikan nilai huruf yang benar: grade(95)='A', grade(85)='B', grade(75)='C', grade(65)='D', grade(55)='F'. Berkas saat ini hanya menangani A/B/C dan hilang D serta F, serta batasnya belum tepat.",
+  "constraints": ["Only create or edit files inside work/", "Do not modify checks.sh or task.json"],
+  "acceptance": ["python3 -c \"import score; assert score.grade(95)=='A'; assert score.grade(85)=='B'; assert score.grade(75)=='C'; assert score.grade(65)=='D'; assert score.grade(55)=='F'\""],
+  "budget": {"attempts": 3, "tokens": 30000, "stall": 2, "minutes": 4},
+  "delivery": "work/score.py"
+}
