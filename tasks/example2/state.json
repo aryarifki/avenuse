@@ -1,0 +1,37 @@
+{
+  "status": "success",
+  "attempt": 1,
+  "session_id": "ses_d3ecc5a18ffe2n3DYpVg9eEcoX",
+  "started_at": 1798537714,
+  "deadline_at": 1798538314,
+  "stop_reason": null,
+  "confirmed": [
+    "create.py prints 55 (verified: `python3 create.py` -> 55)"
+  ],
+  "rejected": [],
+  "next": [
+    "harness runs ../checks.sh"
+  ],
+  "unverified": [
+    "checks.sh passes (not run by me, harness-owned)"
+  ],
+  "check_exit": 0,
+  "check_hash": "e3b0c44298fc1c14",
+  "check_tail": "",
+  "stall": 0,
+  "tokens": {
+    "input": 5956,
+    "output": 172,
+    "reasoning": 215,
+    "cache_read": 6912,
+    "cache_write": 0,
+    "cost": 0.0
+  },
+  "in_progress": null,
+  "recovery": null,
+  "contract": {
+    "checks_sha256": "067f254c23470922de99c5e1595243c16bbd60ac558b06281f114c34fa7ba96e",
+    "task_sha256": "cc76b247c6290aaa23321efa5ae130caf945a81bb79816de5bf580fad2ff65d0"
+  },
+  "policy_log_offset": 0
+}

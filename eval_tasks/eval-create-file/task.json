@@ -1,0 +1,9 @@
+{
+  "id": "eval-create-file",
+  "agent": "min",
+  "objective": "Create evidence.txt in the current directory containing exactly the word ok on a single line.",
+  "constraints": ["Only create or edit files inside work/"],
+  "acceptance": ["checks.sh exits 0"],
+  "budget": {"attempts": 3, "tokens": 30000, "stall": 2, "minutes": 4},
+  "delivery": "work/evidence.txt"
+}

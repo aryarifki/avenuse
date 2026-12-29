@@ -1,0 +1,20 @@
+{
+  "id": "tes-pertama",
+  "agent": "min",
+  "objective": "Create work/report.txt containing exactly the line: hasil=42",
+  "constraints": [
+    "Only create or edit files inside work/",
+    "Do not use network tools"
+  ],
+  "acceptance": [
+    "checks.sh exits 0"
+  ],
+  "budget": {
+    "attempts": 4,
+    "tokens": 40000,
+    "turn_tokens": 30000,
+    "stall": 2,
+    "minutes": 10
+  },
+  "delivery": "work/report.txt"
+}

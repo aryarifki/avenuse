@@ -1,0 +1,40 @@
+{
+  "status": "success",
+  "attempt": 1,
+  "session_id": "ses_d3ecc5a12ffey6VY2aB9fc2qA0",
+  "started_at": 1798537714,
+  "deadline_at": 1798538314,
+  "stop_reason": null,
+  "confirmed": [
+    "`evidence.txt` exists, contains single word `ok`",
+    "`../checks.sh` exit code 0"
+  ],
+  "rejected": [
+    "(none)"
+  ],
+  "next": [
+    "(none \u2014 task complete)"
+  ],
+  "unverified": [
+    "(none)"
+  ],
+  "check_exit": 0,
+  "check_hash": "e3b0c44298fc1c14",
+  "check_tail": "",
+  "stall": 0,
+  "tokens": {
+    "input": 2445,
+    "output": 211,
+    "reasoning": 172,
+    "cache_read": 10368,
+    "cache_write": 0,
+    "cost": 0.0
+  },
+  "in_progress": null,
+  "recovery": null,
+  "contract": {
+    "checks_sha256": "1c53f7b05f05f29b9ce81176cc1ce71461dba7207f74157d6b0e69ca76232e21",
+    "task_sha256": "ccf86268c14cca0aaa87d507b89c9960f03f883a96ef9e287fe1f362c0e385a8"
+  },
+  "policy_log_offset": 0
+}

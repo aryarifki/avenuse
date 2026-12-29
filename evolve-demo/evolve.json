@@ -1,0 +1,9 @@
+{
+  "id": "primes",
+  "objective": "Write a Python program main.py that prints the first 5 prime numbers, one per line.",
+  "constraints": ["Standard library only", "No input required", "Deterministic output"],
+  "drafts": 2,
+  "rounds": 2,
+  "agent": "min",
+  "timeout": 180
+}

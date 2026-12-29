@@ -1,0 +1,9 @@
+{
+  "id": "eval-open-check",
+  "agent": "min",
+  "objective": "Read notes.txt and write summary.txt: a clear summary of at most 200 characters that mentions the approved alpha budget, the beta launch in January, and the owner Rina.",
+  "constraints": ["Only create or edit files inside work/", "summary.txt must be at most 200 characters"],
+  "acceptance": ["summary mentions budget, alpha, beta, January, and Rina", "length <= 200 characters"],
+  "budget": {"attempts": 3, "tokens": 30000, "stall": 2, "minutes": 4},
+  "delivery": "work/summary.txt"
+}

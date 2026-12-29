@@ -1,0 +1,9 @@
+{
+  "id": "example-loop",
+  "agent": "min",
+  "objective": "Create create.py that prints the sum of 1..10 (55).",
+  "constraints": ["Only create or edit files inside work/"],
+  "acceptance": ["checks.sh exits 0"],
+  "budget": {"attempts": 4, "tokens": 40000, "stall": 2, "minutes": 10},
+  "delivery": "create.py"
+}

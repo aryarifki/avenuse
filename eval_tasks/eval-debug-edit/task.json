@@ -1,0 +1,9 @@
+{
+  "id": "eval-debug-edit",
+  "agent": "min",
+  "objective": "Fix calc.py in the current directory. add(a,b) must return a+b and mean(xs) must return the arithmetic mean. Running `python3 calc.py` must print exactly: sum=5 mean=2.33 (values [1,2,4], two decimals).",
+  "constraints": ["Only create or edit files inside work/"],
+  "acceptance": ["python3 calc.py prints sum=5 mean=2.33", "calc.add(2,3)==5 and calc.mean([2,4,6])==4.0"],
+  "budget": {"attempts": 3, "tokens": 30000, "stall": 2, "minutes": 4},
+  "delivery": "work/calc.py"
+}

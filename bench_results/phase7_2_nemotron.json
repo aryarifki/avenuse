@@ -1,0 +1,1032 @@
+{
+  "schema": 2,
+  "timestamp": "2026-12-29T20:12:24",
+  "runs_per_task": 3,
+  "tasks_dir": "eval_tasks",
+  "tasks": [
+    {
+      "name": "eval-create-file",
+      "runs": 3,
+      "harness": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 4.91,
+        "mean_elapsed": 5.22,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 3,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 0
+        }
+      },
+      "baseline": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 4.86,
+        "mean_elapsed": 5.87,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 0,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 3
+        }
+      },
+      "delta": {
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "median_elapsed": 0.05,
+        "cache_read_ratio": 0.0
+      },
+      "samples": [
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 5.89,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.86,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 1.03
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.91,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 8.31,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": -3.4
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.87,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.45,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 0.42
+        }
+      ]
+    },
+    {
+      "name": "eval-debug-edit",
+      "runs": 3,
+      "harness": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 5.59,
+        "mean_elapsed": 5.78,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 3,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 0
+        }
+      },
+      "baseline": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 4.48,
+        "mean_elapsed": 4.15,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 0,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 3
+        }
+      },
+      "delta": {
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "median_elapsed": 1.11,
+        "cache_read_ratio": 0.0
+      },
+      "samples": [
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 5.58,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.48,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 1.1
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 6.17,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.71,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 1.46
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 5.59,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 3.26,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 2.33
+        }
+      ]
+    },
+    {
+      "name": "eval-metric-product",
+      "runs": 3,
+      "harness": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 5.55,
+        "mean_elapsed": 5.51,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 3,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 0
+        }
+      },
+      "baseline": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 4.77,
+        "mean_elapsed": 4.3,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 0,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 3
+        }
+      },
+      "delta": {
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "median_elapsed": 0.78,
+        "cache_read_ratio": 0.0
+      },
+      "samples": [
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 5.55,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.77,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 0.78
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 5.24,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 3.1,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 2.14
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 5.75,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 5.02,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 0.73
+        }
+      ]
+    },
+    {
+      "name": "eval-open-check",
+      "runs": 3,
+      "harness": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 9.13,
+        "mean_elapsed": 8.34,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 3,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 0
+        }
+      },
+      "baseline": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 4.49,
+        "mean_elapsed": 4.69,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 0,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 3
+        }
+      },
+      "delta": {
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "median_elapsed": 4.64,
+        "cache_read_ratio": 0.0
+      },
+      "samples": [
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 6.57,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 5.2,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 1.37
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 9.13,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.38,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 4.75
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 9.31,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.49,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 4.82
+        }
+      ]
+    },
+    {
+      "name": "eval-parse-output",
+      "runs": 3,
+      "harness": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 10.07,
+        "mean_elapsed": 12.96,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 3,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 0
+        }
+      },
+      "baseline": {
+        "runs": 3,
+        "passed_runs": 0,
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 4.98,
+        "mean_elapsed": 5.21,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 0,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 3
+        }
+      },
+      "delta": {
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "median_elapsed": 5.09,
+        "cache_read_ratio": 0.0
+      },
+      "samples": [
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 10.01,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.58,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 5.43
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 10.07,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 4.98,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 5.09
+        },
+        {
+          "harness": {
+            "rc": 1,
+            "status": "budget",
+            "stop_reason": "attempts_exhausted",
+            "attempts": 3,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 18.81,
+            "timeouts": 0,
+            "check_exit": 1,
+            "timed_out": false,
+            "passed": false,
+            "stderr_tail": "",
+            "failure": "budget"
+          },
+          "baseline": {
+            "rc": 1,
+            "passed": false,
+            "check_exit": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "total_tokens": 0,
+            "cache_read": 0,
+            "cache_write": 0,
+            "elapsed": 6.06,
+            "timed_out": false,
+            "stderr_tail": "",
+            "failure": "check"
+          },
+          "delta_tokens": 0,
+          "delta_elapsed": 12.75
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tasks": 5,
+    "harness_pass_at_1": 0.0,
+    "baseline_pass_at_1": 0.0,
+    "harness_median_tokens": 0.0,
+    "baseline_median_tokens": 0.0,
+    "harness_mean_tokens": 0.0,
+    "baseline_mean_tokens": 0.0,
+    "harness_total_tokens": 0,
+    "baseline_total_tokens": 0,
+    "harness_median_elapsed": 5.59,
+    "baseline_median_elapsed": 4.77,
+    "harness_cache_read_ratio": 0.0,
+    "baseline_cache_read_ratio": 0.0,
+    "harness_tokens_per_success": null,
+    "baseline_tokens_per_success": null,
+    "harness_failure_taxonomy": {
+      "budget": 15,
+      "stall": 0,
+      "contract": 0,
+      "timeout": 0,
+      "rc": 0,
+      "check": 0
+    },
+    "baseline_failure_taxonomy": {
+      "budget": 0,
+      "stall": 0,
+      "contract": 0,
+      "timeout": 0,
+      "rc": 0,
+      "check": 15
+    },
+    "modes": {
+      "harness": {
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 5.59,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 15,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 0
+        }
+      },
+      "baseline": {
+        "pass_at_1": 0.0,
+        "median_tokens": 0.0,
+        "mean_tokens": 0.0,
+        "total_tokens": 0,
+        "median_elapsed": 4.77,
+        "cache_read_ratio": 0.0,
+        "tokens_per_success": null,
+        "failure_taxonomy": {
+          "budget": 0,
+          "stall": 0,
+          "contract": 0,
+          "timeout": 0,
+          "rc": 0,
+          "check": 15
+        }
+      }
+    }
+  }
+}

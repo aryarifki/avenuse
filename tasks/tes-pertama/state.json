@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "attempt": 1,
+  "session_id": "ses_d3ed0f5ffffeibf2XQg3mnNR0P",
+  "started_at": 1798537412,
+  "deadline_at": 1798538012,
+  "stop_reason": null,
+  "confirmed": [
+    "work/report.txt berisi tepat `hasil=42`"
+  ],
+  "rejected": [],
+  "next": [
+    "harness jalankan checks.sh; selesai bila exit 0"
+  ],
+  "unverified": [],
+  "check_exit": 0,
+  "check_hash": "e3b0c44298fc1c14",
+  "check_tail": "",
+  "stall": 0,
+  "tokens": {
+    "input": 5978,
+    "output": 183,
+    "reasoning": 186,
+    "cache_read": 6912,
+    "cache_write": 0,
+    "cost": 0.0
+  },
+  "in_progress": null,
+  "recovery": null,
+  "contract": {
+    "checks_sha256": "e68d464a5ca8bc5bce46a71c8b51b1e0f89a4ea8e336898d1a31ef7ad5409340",
+    "task_sha256": "38c611f3dfeda1f83cc32d564aae8fbe56451452381b3baf6c184cd9303f821b"
+  },
+  "policy_log_offset": 0
+}

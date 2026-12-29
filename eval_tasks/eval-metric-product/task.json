@@ -1,0 +1,9 @@
+{
+  "id": "eval-metric-product",
+  "agent": "min",
+  "objective": "Write answer.txt containing two positive integers a and b separated by a space, with a + b = 100. Maximize the product a*b.",
+  "constraints": ["Only create or edit files inside work/", "answer.txt must contain exactly two integers"],
+  "acceptance": ["checks.sh exits 0", "last line printed by checks.sh is the numeric score a*b"],
+  "budget": {"attempts": 3, "tokens": 30000, "stall": 2, "minutes": 4},
+  "delivery": "work/answer.txt"
+}

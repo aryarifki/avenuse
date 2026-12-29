@@ -1,0 +1,4 @@
+2026-12-01 INFO ok 10
+2026-12-02 ERROR disk full 3
+2026-12-03 ERROR timeout 7
+2026-12-04 INFO ok 2

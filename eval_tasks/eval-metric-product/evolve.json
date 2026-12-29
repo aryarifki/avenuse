@@ -1,0 +1,11 @@
+{
+  "id": "eval-metric-product",
+  "objective": "Write answer.txt containing two positive integers a and b separated by a space, with a + b = 100. Maximize the product a*b.",
+  "constraints": ["Only create or edit files inside work/", "answer.txt must contain exactly two integers"],
+  "check": "bash ../../../checks.sh",
+  "metric": "last_number",
+  "direction": "max",
+  "drafts": 2,
+  "rounds": 1,
+  "timeout": 60
+}

@@ -1,0 +1,9 @@
+{
+  "id": "eval-parse-output",
+  "agent": "min",
+  "objective": "Create parse.py that reads input.log, counts lines by level (INFO/ERROR), and sums the last integer on each line. It must print and also write to totals.txt the exact single line: ERROR=2 INFO=2 total=22",
+  "constraints": ["Only create or edit files inside work/", "Use only the Python standard library"],
+  "acceptance": ["python3 parse.py prints ERROR=2 INFO=2 total=22", "totals.txt contains the same line"],
+  "budget": {"attempts": 3, "tokens": 30000, "stall": 2, "minutes": 4},
+  "delivery": "work/parse.py"
+}
