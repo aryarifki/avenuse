@@ -17,7 +17,8 @@ Upgraded (Phase 7 Gate 0):
 Results are saved to bench_results/<timestamp>.json by default (override with
 --out or BENCH_RESULTS_DIR). Per-task summary: pass@1, median/mean tokens,
 median/mean wall time, cache_read ratio, failure taxonomy
-(budget, stall, contract, timeout, rc, check).
+(budget, stall, contract, timeout, rc, check, token_unknown),
+token_unknown_success (sukses tanpa event token, diabaikan tokens_per_success).
 """
 import argparse
 import json
@@ -119,6 +120,8 @@ def run_harness(task_src, workdir):
         "timed_out": timed_out,
         "passed": rep.get("status") == "success",
         "stderr_tail": stderr.strip()[-300:],
+        "tokens_unknown": bool(state.get("tokens_unknown")),
+        "turns_without_token": int(state.get("turns_without_token", 0) or 0),
     }
     rec["failure"] = classify_harness(rec, rep)
     return rec
@@ -258,7 +261,9 @@ def aggregate(runs):
         if f:
             taxonomy[f] = taxonomy.get(f, 0) + 1
     success_tokens = [int(r.get("total_tokens", 0) or 0)
-                      for r in runs if r.get("passed")]
+                      for r in runs if r.get("passed") and not r.get("tokens_unknown")]
+    token_unknown_success = sum(1 for r in runs
+                                if r.get("passed") and r.get("tokens_unknown"))
     return {
         "runs": n,
         "passed_runs": passed,
@@ -271,6 +276,7 @@ def aggregate(runs):
         "cache_read_ratio": round(cache_read / total_sum, 4) if total_sum else 0.0,
         "tokens_per_success": (round(mean(success_tokens), 2)
                                if success_tokens else None),
+        "token_unknown_success": token_unknown_success,
         "failure_taxonomy": taxonomy,
     }
 
@@ -317,6 +323,7 @@ def aggregate_all(tasks):
                 taxonomy[k] = taxonomy.get(k, 0) + v
         succ = [t[mode]["tokens_per_success"] for t in tasks
                 if t[mode]["tokens_per_success"] is not None]
+        tok_unk_succ = sum(t[mode].get("token_unknown_success", 0) for t in tasks)
         out[mode] = {
             "pass_at_1": pass_at_1,
             "median_tokens": med_tokens,
@@ -326,6 +333,7 @@ def aggregate_all(tasks):
             "cache_read_ratio": (round(cache_read / total_tokens, 4)
                                  if total_tokens else 0.0),
             "tokens_per_success": round(mean(succ), 2) if succ else None,
+            "token_unknown_success": tok_unk_succ,
             "failure_taxonomy": taxonomy,
         }
     return {
@@ -344,6 +352,8 @@ def aggregate_all(tasks):
         "baseline_cache_read_ratio": out["baseline"]["cache_read_ratio"],
         "harness_tokens_per_success": out["harness"]["tokens_per_success"],
         "baseline_tokens_per_success": out["baseline"]["tokens_per_success"],
+        "harness_token_unknown_success": out["harness"]["token_unknown_success"],
+        "baseline_token_unknown_success": out["baseline"]["token_unknown_success"],
         "harness_failure_taxonomy": out["harness"]["failure_taxonomy"],
         "baseline_failure_taxonomy": out["baseline"]["failure_taxonomy"],
         "modes": out,
@@ -466,6 +476,9 @@ def print_result(out):
           f"baseline median elapsed: {s['baseline_median_elapsed']}s")
     print(f"  harness cache_read ratio: {s['harness_cache_read_ratio']}  "
           f"baseline cache_read ratio: {s['baseline_cache_read_ratio']}")
+    print(f"  harness token_unknown sukses (tanpa event token): "
+          f"{s['harness_token_unknown_success']}  "
+          f"baseline: {s['baseline_token_unknown_success']}")
     print(f"  harness failures: "
           f"{ {k: v for k, v in s['harness_failure_taxonomy'].items() if v} or '-' }")
 

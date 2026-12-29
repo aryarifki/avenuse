@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Phase 7.2.1: model non-streaming tidak boleh membuat harness buta.
 
-- Preflight probe streaming sekali per model, dicache, tidak di-probe ulang.
+- Preflight probe streaming sekali per model, dicache di lokasi persisten di
+  dalam /root/harness (.cache/streaming_probe.json), cache lama dari
+  /tmp/opencode/streaming_probe.json termigrasi, tidak di-probe ulang tiap run.
 - Model non-streaming degradasi jujur; run tanpa token event berstatus
   token_unknown (bukan 0), dikecualikan dari token/sukses, jumlahnya disebut.
+- Run yang sukses tapi tanpa event token: status tetap success, token
+  ditandai unknown, dikecualikan dari token/sukses, jumlahnya disebut di
+  laporan bench.
 """
 import json
 import os
@@ -149,6 +154,72 @@ sys.exit(0)
         self.assertEqual(t["harness"]["pass_at_1"], 0.0)
         self.assertEqual(t["harness"]["failure_taxonomy"]["token_unknown"], 1)
         self.assertIsNone(t["harness"]["tokens_per_success"])
+
+    def test_streaming_probe_persistent_location_and_migration(self):
+        new_file = self.tmp / "cache" / "streaming_probe.json"
+        harness_run.STREAMING_PROBE_FILE = new_file
+        try:
+            cache = harness_run.load_streaming_cache()
+            self.assertTrue(new_file.exists(),
+                            "cache baru harus dibuat di .cache di dalam harness")
+            legacy = json.loads(Path("/tmp/opencode/streaming_probe.json").read_text())
+            if legacy:
+                self.assertEqual(cache, legacy, "isi cache lama harus termigrasi")
+                self.assertIn("kgw/nvidia/nemotron-3.5-super-vl:free", cache)
+            # Panggilan ulang baca dari berkas baru (tidak menimpa cache baru).
+            cache2 = harness_run.load_streaming_cache()
+            self.assertEqual(cache2, cache)
+        finally:
+            harness_run.STREAMING_PROBE_FILE = Path("/tmp/opencode") / "streaming_probe.json"
+
+    def test_success_without_token_event_stays_success_tokens_unknown(self):
+        fake = self.tmp / "fake-ns-success"
+        fake.write_text(r'''#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+# Non-streaming: teks saja, tanpa step_finish, tapi task selesai (checks lolos).
+(Path.cwd() / "out.txt").write_text("done\n")
+print(json.dumps({"type":"text","sessionID":"ses_ns_success",
+                  "part":{"text":"done"}}), flush=True)
+sys.exit(0)
+''')
+        fake.chmod(0o755)
+        task = make_task(self.tmp)
+        env = os.environ.copy()
+        env["HARNESS_OPENCODE"] = str(fake)
+        p = run_cmd([sys.executable, str(RUN), str(task)], env=env, timeout=30)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        st = json.loads((task / "state.json").read_text())
+        self.assertEqual(st["status"], "success", st)
+        self.assertTrue(st.get("tokens_unknown"), st)
+        self.assertGreaterEqual(int(st.get("turns_without_token", 0)), 1)
+        self.assertFalse(st.get("any_token_event"))
+        self.assertIn("token", st.get("stop_reason", ""))
+
+    def test_bench_excludes_token_unknown_success_from_token_per_success(self):
+        fake = self.tmp / "fake-ns-bench-success"
+        fake.write_text(r'''#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+(Path.cwd() / "out.txt").write_text("done\n")
+print(json.dumps({"type":"text","sessionID":"ses","part":{"text":"done"}}), flush=True)
+sys.exit(0)
+''')
+        fake.chmod(0o755)
+        task = make_task(self.tmp)
+        env = os.environ.copy()
+        env["HARNESS_OPENCODE"] = str(fake)
+        out_file = self.tmp / "result-ns-success.json"
+        p = run_cmd([sys.executable, str(BENCH), str(Path(task).parent), "--runs", "1",
+                     "--json", "--out", str(out_file)], env=env, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        out = json.loads(p.stdout)
+        t = out["tasks"][0]
+        self.assertEqual(t["harness"]["pass_at_1"], 1.0)
+        self.assertEqual(t["harness"]["token_unknown_success"], 1)
+        self.assertIsNone(t["harness"]["tokens_per_success"])
+        self.assertEqual(t["harness"]["failure_taxonomy"]["token_unknown"], 0)
+        self.assertEqual(out["summary"]["harness_token_unknown_success"], 1)
 
 
 if __name__ == "__main__":

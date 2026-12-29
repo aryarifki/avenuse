@@ -32,7 +32,11 @@ DEFAULT_KEEP_TURNS = 20
 # re-probes the same model. Non-streaming models (e.g. some gateway/VL models)
 # emit no parseable step_finish token event; the harness then degrades
 # honestly instead of recording 0 as if the provider did nothing.
-STREAMING_PROBE_FILE = Path("/tmp/opencode") / "streaming_probe.json"
+# Probe cache lives persistently inside /root/harness (.cache/streaming_probe.json);
+# an old cache at /tmp/opencode/streaming_probe.json is migrated on first load.
+HARNESS_ROOT = Path(__file__).resolve().parent
+STREAMING_PROBE_FILE = HARNESS_ROOT / ".cache" / "streaming_probe.json"
+STREAMING_PROBE_LEGACY = Path("/tmp/opencode") / "streaming_probe.json"
 STREAMING_PROBE_PROMPT = "Reply with exactly: ok"
 DEFAULT_KEEP_EFFECT_LOGS = 50
 DEFAULT_MAX_LOG_MB = 32.0
@@ -332,7 +336,16 @@ def load_streaming_cache():
     try:
         return json.loads(STREAMING_PROBE_FILE.read_text())
     except (OSError, ValueError):
+        pass
+    # Migrasi isi cache lama dari /tmp/opencode ke lokasi persisten di dalam
+    # harness, bila berkas baru belum ada.
+    try:
+        legacy = json.loads(STREAMING_PROBE_LEGACY.read_text())
+    except (OSError, ValueError):
         return {}
+    if isinstance(legacy, dict):
+        save_streaming_cache(legacy)
+    return legacy
 
 
 def save_streaming_cache(cache):
@@ -994,13 +1007,19 @@ def main():
             print(tail(stderr, 300), file=sys.stderr)
 
     # Honest degradation for non-streaming models: a run that never produced a
-    # parseable token event is token_unknown (not 0 / budget). It is excluded
-    # from token/sukses while its count is reported via turns_without_token.
-    if (state.get("status") != "success"
-            and int(state.get("attempt", 0) or 0) > 0
-            and not state.get("any_token_event")):
-        record_stop(events, state, "token_unknown",
-                    "no parseable token event in any turn")
+    # parseable token event is token-unknown even when the task itself
+    # succeeded (agent completed the work but the model emitted no measurable
+    # token event). Status stays success; tokens are marked unknown and
+    # excluded from token/sukses while the count is reported via
+    # turns_without_token.
+    if int(state.get("attempt", 0) or 0) > 0 and not state.get("any_token_event"):
+        if state.get("status") != "success":
+            record_stop(events, state, "token_unknown",
+                        "no parseable token event in any turn")
+        else:
+            state["tokens_unknown"] = True
+            state["stop_reason"] = state.get("stop_reason") or (
+                "sukses tanpa event token; token ditandai unknown")
 
     save(task_dir / "state.json", state)
     print(json.dumps({"final": state["status"], "attempts": state["attempt"],
