@@ -1,6 +1,6 @@
 # Hand-off Fase 7.4 — Publikasi & Bukti Akhir Fase 7
 
-Tanggal: 29 Des 2026. Status: **Fase 7.3 selesai; 7.4 sedang dalam proses.**
+Tanggal: 29 Des 2026. Status: **Fase 7.4 selesai (publikasi & bukti akhir fase 7).**
 
 ## Selesai (Fase 7.3 `evolve.py` v2)
 - `evolve.py` ditulis ulang v2: skor kontinu (`metric` + `direction` max/min, fallback biner), dual pick `chosen` (farthest-point/diversitas) vs `best` (skor tertinggi), dedupe hash sebelum seleksi, guidance hemat (best + paling berbeda + dead-end, cap 1200 karakter, prefiks prompt stabil untuk cache), opsi `parents` (elite/fresh), plafon `tokens` total + early stop `rounds_patience`, tuning satu angka (`drafts` ±1) per putar.
@@ -14,11 +14,11 @@ Tanggal: 29 Des 2026. Status: **Fase 7.3 selesai; 7.4 sedang dalam proses.**
 - `PLAN.md` diupdate: status fase 7 = selesai, skema `evolve.json` v2, angka live 7.1/7.2/7.3, test 58, catatan limitasi.
 - `PHASE7_REPORT.md` §1 diperbaiki: Fase 7.2 **LULUS gate** (bukan dikembalikan), jumlah test 58.
 
-## Belum Selesai (sisa Fase 7.4 — tugas berikutnya)
-1. **Verifikasi akhir 7.4:** `python3 -m py_compile *.py tests/*.py` dan `python3 -m unittest discover -s tests -q` (sudah OK; jalankan ulang setelah semua edit selesai). `bash -n scripts/*.sh` tidak relevan (tidak ada `scripts/`).
-2. **Pastikan `PHASE7_REPORT.md` lengkap:** berisi perubahan, tes (lama + baru), hasil benchmark `--runs N` sebelum/sesudah, bukti live, angka token/waktu, batas jujur. Saat ini §2/§3/§6 sudah ada angka; konfirmasi bahwa semua tercatat jujur.
-3. **Push ke repository** `https://github.com/aryarifki/avenuse` (perintah di bawah).
-4. Opsional: A/B terkontrol untuk memisahkan kontribusi 7.2 dari 7.1 (lihat batas bukti `PHASE7_GATE0_HANDOFF.md` §17).
+## Semua selesai (Fase 7.4)
+1. **Verifikasi akhir 7.4:** `python3 -m py_compile *.py tests/*.py` → OK; `python3 -m unittest discover -s tests -q` → `Ran 58 tests ... OK` (telah dijalankan ulang setelah semua edit). `bash -n scripts/*.sh` tidak relevan (tidak ada `scripts/`).
+2. **`PHASE7_REPORT.md` lengkap:** §2/§3/§6 berisi angka benchmark `--runs N` sebelum/sesudah, bukti live `eval_tasks/`, angka token/waktu, dan batas jujur (termasuk catatan baseline lama 1 run/task tidak comparable dan nemotron 0 token).
+3. **Push ke repository:** commit `da0d94a` ("Fase 7 selesai: ... 7.4 publikasi (README, PLAN, HANDOFF)") sudah di-push ke `origin/main` (`https://github.com/aryarifki/avenuse.git`). `git ls-remote origin main` == lokal HEAD `da0d94a`.
+4. Opsional (belum dilakukan): A/B terkontrol untuk memisahkan kontribusi 7.2 dari 7.1 (lihat batas bukti `PHASE7_GATE0_HANDOFF.md` §17). Tunda karena membutuhkan model dengan wallet aktif dan `--compare` pada dua varian kode.
 
 ## Perintah untuk push ke GitHub
 ```bash
