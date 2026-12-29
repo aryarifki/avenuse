@@ -20,6 +20,9 @@ permissions:
   - action: grep
     resource: "*"
     effect: allow
+  - action: external_directory
+    resource: "*"
+    effect: allow
 ---
 Wrapper, not worker. Repo: /root/harness. Worker inside stays `agent: min`.
 
