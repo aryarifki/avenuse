@@ -35,7 +35,8 @@ RUN = ROOT / "run.py"
 REPORT = ROOT / "report.py"
 OPENCODE = os.environ.get("HARNESS_OPENCODE", "/root/.opencode/bin/opencode")
 TOKEN_KEYS = ("input", "output", "reasoning", "cache_read", "cache_write")
-FAILURE_TYPES = ("budget", "stall", "contract", "timeout", "rc", "check")
+FAILURE_TYPES = ("budget", "stall", "contract", "timeout", "rc", "check",
+                 "token_unknown")
 BUDGET_STOPS = {
     "time_budget_exceeded", "token_budget_exceeded",
     "turn_token_budget_exceeded", "attempts_exhausted",
@@ -129,6 +130,9 @@ def classify_harness(rec, rep):
     if rec.get("timed_out"):
         return "timeout"
     stop = rec.get("stop_reason") or ""
+    status = rec.get("status") or ""
+    if stop == "token_unknown" or status == "token_unknown":
+        return "token_unknown"
     status = rec.get("status") or ""
     if stop in BUDGET_STOPS or status == "budget":
         return "budget"

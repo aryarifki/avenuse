@@ -69,7 +69,7 @@ def call_opencode(cmd, work, timeout):
     except subprocess.TimeoutExpired:
         return "", {"input": 0, "output": 0, "reasoning": 0,
                     "cache_read": 0, "cache_write": 0, "cost": 0.0}, 124
-    text, _session, tokens = parse_stream(p.stdout or "")
+    text, _session, tokens, _n_evt = parse_stream(p.stdout or "")
     return text, tokens, p.returncode
 
 

@@ -27,6 +27,13 @@ STATE_SECTIONS = ("confirmed", "rejected", "next", "unverified")
 MAX_ITEMS = 8  # bound state size -> bound prompt size
 TOKEN_KEYS = ("input", "output", "reasoning", "cache_read", "cache_write")
 DEFAULT_KEEP_TURNS = 20
+
+# Streaming capability is probed once per model and cached so a run never
+# re-probes the same model. Non-streaming models (e.g. some gateway/VL models)
+# emit no parseable step_finish token event; the harness then degrades
+# honestly instead of recording 0 as if the provider did nothing.
+STREAMING_PROBE_FILE = Path("/tmp/opencode") / "streaming_probe.json"
+STREAMING_PROBE_PROMPT = "Reply with exactly: ok"
 DEFAULT_KEEP_EFFECT_LOGS = 50
 DEFAULT_MAX_LOG_MB = 32.0
 CONTRACT_FILES = (("checks.sh", "checks_sha256"), ("task.json", "task_sha256"))
@@ -197,6 +204,8 @@ def fresh_state():
                    "cache_read": 0, "cache_write": 0, "cost": 0.0},
         "in_progress": None, "recovery": None, "contract": None,
         "policy_log_offset": 0,
+        "model": None, "model_streaming": None,
+        "turns_without_token": 0, "any_token_event": False,
     }
 
 
@@ -285,9 +294,15 @@ LAST CHECK (exit={state.get('check_exit')}):
 
 
 def parse_stream(stdout):
-    """Parse `opencode run --format json` lines: text, sessionID, tokens."""
+    """Parse `opencode run --format json` lines: text, sessionID, tokens.
+
+    Returns (text, session, tokens, step_finish_count). step_finish_count is the
+    number of parseable token events; 0 means the model emitted no measurable
+    token event (non-streaming or unparseable provider output).
+    """
     text, session, tokens = [], None, {"input": 0, "output": 0, "reasoning": 0,
                                        "cache_read": 0, "cache_write": 0, "cost": 0.0}
+    step_finish_count = 0
     for line in stdout.splitlines():
         line = line.strip()
         if not line.startswith("{"):
@@ -301,6 +316,7 @@ def parse_stream(stdout):
         if ev.get("type") == "text" and part.get("text"):
             text.append(part["text"])
         if ev.get("type") == "step_finish":
+            step_finish_count += 1
             t = part.get("tokens") or {}
             tokens["input"] += t.get("input", 0)
             tokens["output"] += t.get("output", 0)
@@ -309,7 +325,70 @@ def parse_stream(stdout):
             tokens["cache_read"] += c.get("read", 0)
             tokens["cache_write"] += c.get("write", 0)
             tokens["cost"] += part.get("cost", 0) or 0
-    return "\n".join(text), session, tokens
+    return "\n".join(text), session, tokens, step_finish_count
+
+
+def load_streaming_cache():
+    try:
+        return json.loads(STREAMING_PROBE_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def save_streaming_cache(cache):
+    STREAMING_PROBE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    save(STREAMING_PROBE_FILE, cache)
+
+
+def probe_streaming(model):
+    """Return True if `model` emits parseable step_finish token events.
+
+    Probed once per model; result cached in STREAMING_PROBE_FILE so subsequent
+    runs never re-probe the same model. A failed/unreachable probe defaults to
+    streaming=True so a single bad probe never blocks a run.
+    """
+    cache = load_streaming_cache()
+    entry = cache.get(model)
+    if isinstance(entry, dict) and "streaming" in entry:
+        return bool(entry["streaming"])
+    probe_dir = Path(tempfile.mkdtemp(prefix="stream-probe-"))
+    try:
+        (probe_dir / "work").mkdir()
+        (probe_dir / "task.json").write_text(json.dumps({
+            "id": "stream-probe",
+            "agent": "min",
+            "objective": STREAMING_PROBE_PROMPT,
+            "constraints": [],
+            "acceptance": [],
+            "budget": {"attempts": 1, "tokens": 2000, "turn_tokens": 2000, "minutes": 1},
+        }))
+        checks = probe_dir / "checks.sh"
+        checks.write_text("#!/usr/bin/env bash\nexit 0\n")
+        checks.chmod(0o755)
+        cmd = [OPENCODE, "run", "--standalone", "--format", "json",
+               "--title", "stream-probe", "--model", model, "--agent", "min",
+               STREAMING_PROBE_PROMPT]
+        try:
+            p = subprocess.run(cmd, cwd=str(probe_dir / "work"),
+                               capture_output=True, text=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            entry = {"streaming": False, "probed_at": int(time.time()),
+                     "token_events": 0, "reason": "probe_timeout"}
+            cache[model] = entry
+            save_streaming_cache(cache)
+            return False
+        _, _, _toks, n_event = parse_stream(p.stdout or "")
+        streaming = n_event > 0
+        entry = {"streaming": streaming, "probed_at": int(time.time()),
+                 "token_events": int(n_event), "rc": p.returncode}
+        cache[model] = entry
+        save_streaming_cache(cache)
+        return streaming
+    except Exception:
+        # Never let a probe failure block a real run; assume streaming.
+        return True
+    finally:
+        shutil.rmtree(probe_dir, ignore_errors=True)
 
 
 def parse_state_block(text):
@@ -684,6 +763,18 @@ def main():
     minutes = budget.get("minutes", 30)  # per-turn timeout
     total_minutes = budget.get("total_minutes", minutes)  # whole-task deadline
     keep_turns, keep_effect_logs, max_log_mb = retention_config(task)
+
+    # Preflight: probe streaming capability once per model (cached). Marks the
+    # model in state so runs know whether token events are measurable.
+    model = task.get("model") or DEFAULT_MODEL
+    state["model"] = model
+    if model:
+        try:
+            state["model_streaming"] = probe_streaming(model)
+        except Exception:
+            state["model_streaming"] = True
+        save(task_dir / "state.json", state)
+
     now = int(time.time())
     if not state.get("started_at"):
         state["started_at"] = now
@@ -757,9 +848,13 @@ def main():
         except ValueError:
             log_ref = str(out_path)
 
-        text, session, toks = parse_stream(stdout)
+        text, session, toks, n_event = parse_stream(stdout)
         if session:
             state["session_id"] = session
+        if n_event > 0:
+            state["any_token_event"] = True
+        else:
+            state["turns_without_token"] = int(state.get("turns_without_token", 0)) + 1
         new_state = parse_state_block(text)
         for k in STATE_SECTIONS:
             merged = (new_state[k] + [x for x in state[k] if x not in new_state[k]])
@@ -897,6 +992,15 @@ def main():
             break
         if stderr and rc not in (0, 124):
             print(tail(stderr, 300), file=sys.stderr)
+
+    # Honest degradation for non-streaming models: a run that never produced a
+    # parseable token event is token_unknown (not 0 / budget). It is excluded
+    # from token/sukses while its count is reported via turns_without_token.
+    if (state.get("status") != "success"
+            and int(state.get("attempt", 0) or 0) > 0
+            and not state.get("any_token_event")):
+        record_stop(events, state, "token_unknown",
+                    "no parseable token event in any turn")
 
     save(task_dir / "state.json", state)
     print(json.dumps({"final": state["status"], "attempts": state["attempt"],
