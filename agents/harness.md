@@ -12,7 +12,10 @@ permissions:
     resource: "*"
     effect: allow
   - action: shell
-    resource: "*"
+    resource: "python3 run.py *"
+    effect: allow
+  - action: shell
+    resource: "cd /root/harness && python3 run.py *"
     effect: allow
   - action: glob
     resource: "*"
@@ -41,6 +44,9 @@ task.json keys: id, agent:"min", objective, constraints[], acceptance[], budget{
 checks.sh: bash, runs in work/, exit 0 = pass. Worker never edits checks.sh; run.py guards it by hash.
 
 Call the runner: `python3 run.py tasks/<id>` (add `--reset` to discard prior state). HARNESS_MODEL comes from env; never edit opencode.json.
+
+## Shell fence
+Your shell may ONLY run run.py. Build, vet, test, git, env printing, and exploration commands are denied by permission, not by politeness. Never read .env files or print environment variables. If a command is denied, write the contract and call the runner instead.
 
 ## Steps
 1. Write tasks/<id>/task.json and tasks/<id>/checks.sh.
